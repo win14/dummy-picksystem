@@ -62,6 +62,12 @@ export async function getInvoiceProcess(req, res) {
 
 export async function findNewProcessInvoice(req, res) {
   const { pickerName } = req.body;
+
+  //CR use 1 function
+  if(req.body && req.body.invoiceID){
+    await getInvoiceProcess(req,res);
+    return;
+  }
   if (!pickerName) {
     console.log(`[INVOICE] pickername field is cannot empty or null`);
     res.status(HTTP_STATUS.BAD_REQUEST).json({});
