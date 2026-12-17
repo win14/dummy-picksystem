@@ -1,4 +1,4 @@
-import { getEmployee } from "../Services/lowJSON";
+import { getEmployee } from "../Services/lowJSON.js";
 export function getEmployeeList(req, res) {
   const data = getEmployee();
   if (data && Array.isArray(data)) {
