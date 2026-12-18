@@ -5,18 +5,25 @@ import {
   pendingPickingInvocie,
   updateItemPickStatus,
   printInvoiceWithCheck,
+  getPrioItem,
 } from "../Controllers/invoice.controller.js";
 import validate from "../middleware/validate.middleware.js";
 import {
   checkItemSchema,
   pendingPickingSchema,
   checkPrint,
+  getInvoice,
+  getInvoiceManual,
 } from "../schema/invoice.joi.schema.js";
 
 const invoiceRouter = express.Router();
 
-invoiceRouter.get("/getinvoicedata", getInvoiceProcess);
-invoiceRouter.get("/newinvoice", findNewProcessInvoice);
+invoiceRouter.get(
+  "/getinvoicedata",
+  validate(getInvoiceManual),
+  getInvoiceProcess,
+);
+invoiceRouter.get("/newinvoice", validate(getInvoice), findNewProcessInvoice);
 invoiceRouter.get(
   "/pendingpicking",
   validate(pendingPickingSchema),
@@ -33,5 +40,7 @@ invoiceRouter.post(
   validate(checkPrint),
   printInvoiceWithCheck,
 );
+
+invoiceRouter.get("/getlastinvoice", getPrioItem);
 
 export default invoiceRouter;

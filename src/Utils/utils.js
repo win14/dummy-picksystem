@@ -9,44 +9,57 @@ export function updateItemToPick(items, pid) {
   }
 }
 
-export function transformOutput(data, schema) {
+export function transformOutput(resp, schema) {
   const output = {};
-
-  if (data && typeof data === "object") {
-    for (const [key, value] of Object.entries(schema)) {
-      if (value.transform) {
-        output[key] = value.transform(data);
-        continue;
+  const outputData = [];
+  let multipleData = [];
+  if (!Array.isArray(resp)) {
+    multipleData.push(resp);
+  } else {
+    multipleData = resp;
+  }
+  for (let i = 0; i < multipleData.length; i++) {
+    const data = multipleData[i];
+    if (data && typeof data === "object") {
+      for (const [key, value] of Object.entries(schema)) {
+        if (value.transform) {
+          output[key] = value.transform(data);
+          continue;
+        } else {
+          output[key] = getValue(data, value.source);
+        }
+      }
+      if (output.item) {
+        const addData = output.item.reduce(
+          (acc, item, index) => {
+            if (item.pickStatus === true) {
+              acc.counterPick++;
+              acc.pidPick.push(item);
+            } else {
+              acc.counterNotPick++;
+              acc.pidNotPick.push(item);
+            }
+            return acc;
+          },
+          {
+            counterPick: 0,
+            counterNotPick: 0,
+            pidNotPick: [],
+            pidPick: [],
+          },
+        );
+        output.item = getName(output.item);
+        outputData.push({ ...output, ...addData });
       } else {
-        output[key] = getValue(data, value.source);
+        outputData.push(output);
       }
     }
-    if (output.item) {
-      const addData = output.item.reduce(
-        (acc, item, index) => {
-          if (item.pickStatus === true) {
-            acc.counterPick++;
-            acc.pidPick.push(item);
-          } else {
-            acc.counterNotPick++;
-            acc.pidNotPick.push(item);
-          }
-          return acc;
-        },
-        {
-          counterPick: 0,
-          counterNotPick: 0,
-          pidNotPick: [],
-          pidPick: [],
-        },
-      );
-      output.item = getName(output.item);
-      return { ...output, ...addData };
-    } else {
-      return output;
-    }
+  }
+
+  if (outputData.length == 1) {
+    return outputData[0];
   } else {
-    return data;
+    return outputData;
   }
 }
 

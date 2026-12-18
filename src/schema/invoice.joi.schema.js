@@ -1,20 +1,36 @@
 import Joi from "joi";
 
 const checkItemSchema = Joi.object({
-  invoiceID: Joi.string().min(10).required(),
+  invoiceID: Joi.string().required(),
   pickerName: Joi.string().required(),
   barcode: Joi.string().required(),
   pid: Joi.number().required(),
-});
+}).required();
 
 const pendingPickingSchema = Joi.object({
   invoiceID: Joi.string().min(10).required(),
   pickerName: Joi.string().required(),
-});
+}).required();
 
 const checkPrint = Joi.object({
   invoiceID: Joi.string().min(10).required(),
   pickerName: Joi.string().required(),
-});
+}).required();
 
-export { checkItemSchema, pendingPickingSchema, checkPrint };
+const getInvoice = Joi.object({
+  invoiceID: Joi.string().optional(),
+  pickerName: Joi.string().required(),
+}).required();
+
+const getInvoiceManual = Joi.object({
+  invoiceID: Joi.string().required(),
+  pickerName: Joi.string().required(),
+}).required();
+
+export {
+  checkItemSchema,
+  pendingPickingSchema,
+  checkPrint,
+  getInvoice,
+  getInvoiceManual,
+};

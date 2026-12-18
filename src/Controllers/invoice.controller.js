@@ -4,6 +4,7 @@ import {
   findPickingInvoice,
   findLastProcessInvoice,
   getBarcodeItem,
+  getPrioInvoice,
 } from "../Services/lowJSON.js";
 import { HTTP_STATUS, STATUS } from "../Utils/enum.js";
 import { transformOutput } from "../Utils/utils.js";
@@ -64,8 +65,8 @@ export async function findNewProcessInvoice(req, res) {
   const { pickerName } = req.body;
 
   //CR use 1 function
-  if(req.body && req.body.invoiceID){
-    await getInvoiceProcess(req,res);
+  if (req.body && req.body.invoiceID) {
+    await getInvoiceProcess(req, res);
     return;
   }
   if (!pickerName) {
@@ -314,4 +315,11 @@ export async function printInvoiceWithCheck(req, res) {
     console.log(`[INVOICE] Invoice ID  ${invoiceID} tidak ditemukan`);
     res.status(HTTP_STATUS.BAD_REQUEST).json({});
   }
+}
+
+export async function getPrioItem(req, res) {
+  const result = await getPrioInvoice();
+  if (result && Array.isArray(result) && result.length == 0) {
+    res.status(404).json([]);
+  } else res.status(200).json(transformOutput(result, invoiceSchema));
 }

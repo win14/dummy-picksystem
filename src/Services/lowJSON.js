@@ -109,3 +109,27 @@ export function findProduct(pid) {
     } catch (err) {}
   }
 }
+
+export function getEmployee() {
+  if (db) {
+    try {
+      const list = [];
+      const data = db.data?.employee;
+      if (data && Array.isArray(data)) {
+        data.forEach((value) => list.push(value.name));
+      }
+      return list;
+    } catch (err) {}
+  }
+}
+
+export function getPrioInvoice() {
+  if (db) {
+    try {
+      const res = db.data?.sales
+        .filter((data) => data.status === STATUS.PROCESS)
+        .slice(0, 3);
+      return res;
+    } catch (err) {}
+  }
+}
