@@ -9,7 +9,7 @@ export const invoiceSchema = {
     source: "item",
   },
   sourceInvoiceID: {
-    source: "sourceInvoice?D",
+    source: "sourceInvoiceID",
   },
   invoiceID: {
     source: "invoiceID",

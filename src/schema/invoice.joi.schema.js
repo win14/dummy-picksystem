@@ -14,6 +14,7 @@ const pendingPickingSchema = Joi.object({
 
 const checkPrint = Joi.object({
   invoiceID: Joi.string().min(10).required(),
+  pickerName: Joi.string().required(),
 });
 
 export { checkItemSchema, pendingPickingSchema, checkPrint };
