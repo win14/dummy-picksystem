@@ -14,4 +14,7 @@ export const invoiceSchema = {
   invoiceID: {
     source: "invoiceID",
   },
+  shipping: {
+    source: "shipping",
+  },
 };
