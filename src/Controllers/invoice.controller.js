@@ -185,51 +185,51 @@ export async function updateItemPickStatus(req, res) {
         }, []);
         if (checkItemIndex.length > 0) {
           const barcodeItem = getBarcodeItem(pid);
-          if (barcodeItem == barcode) {
-            //update status itemnya
-            for (let i = 0; i < checkItemIndex.length; i++) {
-              const indexItem = checkItemIndex[i];
-              items[indexItem] = {
-                ...items[indexItem],
-                pickStatus: true,
-                pickTime: new Date(),
-              };
-              invoiceDetail.item = items;
-              const resp = await updateInvoice(invoiceDetail, invoiceID);
-              const addData = items.reduce(
-                (acc, item, index) => {
-                  if (item.pickStatus === true) {
-                    acc.counterPick++;
-                    acc.pidPick.push(item.pid);
-                  } else {
-                    acc.counterNotPick++;
-                    acc.pidNotPick.push(item.pid);
-                  }
-                  return acc;
-                },
-                {
-                  counterPick: 0,
-                  counterNotPick: 0,
-                  pidNotPick: [],
-                  pidPick: [],
-                },
-              );
-              const responseOut = transformOutput(
-                { ...resp, ...addData },
-                invoiceSchema,
-              );
-              if (addData.counterPick == items.length) {
-                res.status(HTTP_STATUS.SUCCESS_COMPLETED).json(responseOut);
-              } else {
-                res.status(HTTP_STATUS.SUCCESS).json(responseOut);
-              }
-            }
-          } else {
+          if (barcode && barcodeItem != barcode) {
             //barocde tidak sama
             console.log(
               `[INVOICE][${invoiceID}] barcode ${barcode} tidak sama dengan yg terdaftar di product`,
             );
             res.status(HTTP_STATUS.BAD_REQUEST).json({});
+            return;
+          }
+          //update status itemnya
+          for (let i = 0; i < checkItemIndex.length; i++) {
+            const indexItem = checkItemIndex[i];
+            items[indexItem] = {
+              ...items[indexItem],
+              pickStatus: true,
+              pickTime: new Date(),
+            };
+            invoiceDetail.item = items;
+            const resp = await updateInvoice(invoiceDetail, invoiceID);
+            const addData = items.reduce(
+              (acc, item, index) => {
+                if (item.pickStatus === true) {
+                  acc.counterPick++;
+                  acc.pidPick.push(item.pid);
+                } else {
+                  acc.counterNotPick++;
+                  acc.pidNotPick.push(item.pid);
+                }
+                return acc;
+              },
+              {
+                counterPick: 0,
+                counterNotPick: 0,
+                pidNotPick: [],
+                pidPick: [],
+              },
+            );
+            const responseOut = transformOutput(
+              { ...resp, ...addData },
+              invoiceSchema,
+            );
+            if (addData.counterPick == items.length) {
+              res.status(HTTP_STATUS.SUCCESS_COMPLETED).json(responseOut);
+            } else {
+              res.status(HTTP_STATUS.SUCCESS).json(responseOut);
+            }
           }
         } else {
           //pid not found
