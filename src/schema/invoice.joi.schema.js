@@ -3,7 +3,7 @@ import Joi from "joi";
 const checkItemSchema = Joi.object({
   invoiceID: Joi.string().required(),
   pickerName: Joi.string().required(),
-  barcode: Joi.string().required(),
+  barcode: Joi.string().optional(),
   pid: Joi.number().required(),
 }).required();
 
