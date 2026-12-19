@@ -280,88 +280,122 @@ RESPONSE
 
 HTTP : 200
 
-[
-    {
-        "status": "PROCESS",
+{
+    "counter": 1,
+    "pickerInvoice": {
+        "status": "PICKING",
         "source": "SHOPEE",
         "item": [
             {
                 "variant": null,
                 "_id": {
-                    "$oid": "6a6629614787c105e422dc9c"
+                    "$oid": "6a65b3631b8f4539a0afa3bf"
                 },
-                "pid": 2,
+                "pid": 10,
                 "qty": 1,
-                "price": 97000,
+                "price": 97500,
+                "profit": 16500,
+                "pickStatus": true,
+                "pickTime": "2026-12-19T09:23:48.915Z",
+                "name": "Arduino Uno R3 DIP clone + Kabel",
+                "location": "RAK 1 GUDANG DEPAN"
+            },
+            {
+                "variant": null,
+                "_id": {
+                    "$oid": "6a65b3631b8f4539a0afa3be"
+                },
+                "pid": 574,
+                "qty": 2,
+                "price": 4500,
+                "profit": 4500,
                 "pickStatus": false,
                 "pickTime": null,
-                "name": "Arduino UNO DIP",
-                "location": "RAK 7 GUDANG BELAKANG"
+                "name": "LED 5MM 15 PCS 5 Warna",
+                "location": "RAK 1 GUDANG BELAKANG"
             }
         ],
-        "sourceInvoiceID": "#260726PNS0GY5S",
-        "invoiceID": 2026074296,
+        "sourceInvoiceID": "#260726NQ4XWDS0",
+        "invoiceID": 2026074219,
         "shipping": {
-            "tracking": " "
+            "tracking": "11004114800699",
+            "method": "AntarAja Economy",
+            "fee": 0
         },
-        "counterPick": 0,
+        "counterPick": 1,
         "counterNotPick": 1,
         "pidNotPick": [
             {
                 "variant": null,
                 "_id": {
-                    "$oid": "6a6629614787c105e422dc9c"
+                    "$oid": "6a65b3631b8f4539a0afa3be"
                 },
-                "pid": 2,
-                "qty": 1,
-                "price": 97000,
+                "pid": 574,
+                "qty": 2,
+                "price": 4500,
+                "profit": 4500,
                 "pickStatus": false,
                 "pickTime": null
             }
         ],
-        "pidPick": []
+        "pidPick": [
+            {
+                "variant": null,
+                "_id": {
+                    "$oid": "6a65b3631b8f4539a0afa3bf"
+                },
+                "pid": 10,
+                "qty": 1,
+                "price": 97500,
+                "profit": 16500,
+                "pickStatus": true,
+                "pickTime": "2026-12-19T09:23:48.915Z"
+            }
+        ]
     },
-    {
-        "status": "PROCESS",
-        "source": "SHOPEE",
-        "item": [
-            {
-                "variant": null,
-                "_id": {
-                    "$oid": "6a6618094787c105e422dc79"
-                },
-                "pid": 6,
-                "qty": 1,
-                "price": 57500,
-                "pickStatus": false,
-                "pickTime": null,
-                "name": "Arduino Uno R3 CH340 with Cable",
-                "location": "RAK 5 GUDANG BELAKANG"
-            }
-        ],
-        "sourceInvoiceID": "#260726PHMS2241",
-        "invoiceID": 2026074289,
-        "shipping": {
-            "tracking": " "
-        },
-        "counterPick": 0,
-        "counterNotPick": 1,
-        "pidNotPick": [
-            {
-                "variant": null,
-                "_id": {
-                    "$oid": "6a6618094787c105e422dc79"
-                },
-                "pid": 6,
-                "qty": 1,
-                "price": 57500,
-                "pickStatus": false,
-                "pickTime": null
-            }
-        ],
-        "pidPick": []
-    }
-]
+    "data": [
+        {
+            "status": "PROCESS",
+            "source": "SHOPEE",
+            "item": [
+                {
+                    "variant": null,
+                    "_id": {
+                        "$oid": "6a6629614787c105e422dc9c"
+                    },
+                    "pid": 2,
+                    "qty": 1,
+                    "price": 97000,
+                    "pickStatus": false,
+                    "pickTime": null,
+                    "name": "Arduino UNO DIP",
+                    "location": "RAK 7 GUDANG BELAKANG"
+                }
+            ],
+            "sourceInvoiceID": "#260726PNS0GY5S",
+            "invoiceID": 2026074296,
+            "shipping": {
+                "tracking": " "
+            },
+            "counterPick": 0,
+            "counterNotPick": 1,
+            "pidNotPick": [
+                {
+                    "variant": null,
+                    "_id": {
+                        "$oid": "6a6629614787c105e422dc9c"
+                    },
+                    "pid": 2,
+                    "qty": 1,
+                    "price": 97000,
+                    "pickStatus": false,
+                    "pickTime": null
+                }
+            ],
+            "pidPick": []
+        }
+    ]
+}
 
 OTHER RESPONSE
 
