@@ -27,10 +27,15 @@ const getInvoiceManual = Joi.object({
   pickerName: Joi.string().required(),
 }).required();
 
+const getInvoicePrio = Joi.object({
+  pickerName: Joi.string().required(),
+}).required();
+
 export {
   checkItemSchema,
   pendingPickingSchema,
   checkPrint,
   getInvoice,
   getInvoiceManual,
+  getInvoicePrio,
 };

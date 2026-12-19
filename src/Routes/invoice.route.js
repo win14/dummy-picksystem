@@ -14,6 +14,7 @@ import {
   checkPrint,
   getInvoice,
   getInvoiceManual,
+  getInvoicePrio,
 } from "../schema/invoice.joi.schema.js";
 
 const invoiceRouter = express.Router();
@@ -41,6 +42,6 @@ invoiceRouter.post(
   printInvoiceWithCheck,
 );
 
-invoiceRouter.get("/getlastinvoice", getPrioItem);
+invoiceRouter.get("/getlastinvoice", validate(getInvoicePrio), getPrioItem);
 
 export default invoiceRouter;

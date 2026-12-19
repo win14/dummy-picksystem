@@ -5,6 +5,7 @@ import {
   findLastProcessInvoice,
   getBarcodeItem,
   getPrioInvoice,
+  getInvoiceBasedOnPicker,
 } from "../Services/lowJSON.js";
 import { HTTP_STATUS, STATUS } from "../Utils/enum.js";
 import { transformOutput } from "../Utils/utils.js";
@@ -318,8 +319,17 @@ export async function printInvoiceWithCheck(req, res) {
 }
 
 export async function getPrioItem(req, res) {
+  const { pickerName } = req.body;
   const result = await getPrioInvoice();
   if (result && Array.isArray(result) && result.length == 0) {
     res.status(404).json([]);
-  } else res.status(200).json(transformOutput(result, invoiceSchema));
+    return;
+  }
+  const addtional = await getInvoiceBasedOnPicker(pickerName);
+  const output = {
+    counter: addtional.length,
+    pickerInvoice: transformOutput(addtional, invoiceSchema),
+    data: transformOutput(result, invoiceSchema),
+  };
+  res.status(200).json(output);
 }

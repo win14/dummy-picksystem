@@ -133,3 +133,17 @@ export function getPrioInvoice() {
     } catch (err) {}
   }
 }
+
+export function getInvoiceBasedOnPicker(pickerName) {
+  if (db) {
+    try {
+      const res = db.data?.sales
+        .filter(
+          (data) =>
+            data.status === STATUS.PICKING && data.pickerName === pickerName,
+        )
+        .slice(0, 3);
+      return res;
+    } catch (err) {}
+  }
+}
