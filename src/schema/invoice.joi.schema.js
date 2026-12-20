@@ -31,6 +31,11 @@ const getInvoicePrio = Joi.object({
   pickerName: Joi.string().required(),
 }).required();
 
+const employeeLoginSchema = Joi.object({
+  pickerName: Joi.string().required(),
+  pin: Joi.string().required(),
+}).required();
+
 export {
   checkItemSchema,
   pendingPickingSchema,
@@ -38,4 +43,5 @@ export {
   getInvoice,
   getInvoiceManual,
   getInvoicePrio,
+  employeeLoginSchema,
 };

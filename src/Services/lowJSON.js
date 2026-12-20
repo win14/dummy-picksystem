@@ -147,3 +147,51 @@ export function getInvoiceBasedOnPicker(pickerName) {
     } catch (err) {}
   }
 }
+
+export function getLastActivity(pickerName) {
+  if (db) {
+    const indexEmployee = db.data?.employee.findIndex(
+      (employee) => employee.name === pickerName,
+    );
+    if (indexEmployee >= 0) {
+      if (db.data?.employee[indexEmployee]["lastActivity"]) {
+        return db.data?.employee[indexEmployee]["lastActivity"];
+      } else {
+        return null;
+      }
+    } else {
+      throw Error("picker name not found");
+    }
+  }
+}
+
+export async function updateActivityTime(pickerName) {
+  if (db) {
+    const indexEmployee = db.data?.employee.findIndex(
+      (employee) => employee.name === pickerName,
+    );
+    if (indexEmployee >= 0) {
+      db.data.employee[indexEmployee]["lastActivity"] = Date.now();
+      await db.write();
+    } else {
+      throw Error("picker name not found");
+    }
+  }
+}
+
+export function getPin(pickerName) {
+  if (db) {
+    const indexEmployee = db.data?.employee.findIndex(
+      (employee) => employee.name === pickerName,
+    );
+    if (indexEmployee >= 0) {
+      if (db.data?.employee[indexEmployee]["PIN"]) {
+        return db.data?.employee[indexEmployee]["PIN"];
+      } else {
+        return null;
+      }
+    } else {
+      throw Error("picker name not found");
+    }
+  }
+}

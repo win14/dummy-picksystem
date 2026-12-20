@@ -8,6 +8,7 @@ import {
   getPrioItem,
 } from "../Controllers/invoice.controller.js";
 import validate from "../middleware/validate.middleware.js";
+import checkActivity from "../middleware/checkActivity.middleware.js";
 import {
   checkItemSchema,
   pendingPickingSchema,
@@ -42,6 +43,11 @@ invoiceRouter.post(
   printInvoiceWithCheck,
 );
 
-invoiceRouter.get("/getlastinvoice", validate(getInvoicePrio), getPrioItem);
+invoiceRouter.get(
+  "/getlastinvoice",
+  validate(getInvoicePrio),
+  checkActivity,
+  getPrioItem,
+);
 
 export default invoiceRouter;
