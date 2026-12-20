@@ -321,10 +321,6 @@ export async function printInvoiceWithCheck(req, res) {
 export async function getPrioItem(req, res) {
   const { pickerName } = req.body;
   const result = await getPrioInvoice();
-  if (result && Array.isArray(result) && result.length == 0) {
-    res.status(404).json([]);
-    return;
-  }
   const addtional = await getInvoiceBasedOnPicker(pickerName);
   const output = {
     counter: addtional.length,
