@@ -1,4 +1,4 @@
-import { getLastActivity } from "../Services/lowJSON.js";
+import { getLastActivity, updateActivityTime } from "../Services/lowJSON.js";
 
 const COMPARE = 2;
 
@@ -17,6 +17,7 @@ export default function check(req, res, next) {
           message: "please login",
         });
       } else {
+        updateActivityTime(pickerName);
         next();
       }
     } else {
